@@ -67,7 +67,12 @@ const stickyHeader = {
                 this.lastScrollY = currentScrollY;
             } else {
                 // Don't hide the header while keyboard focus is inside it (WCAG 2.4.11)
-                if (currentScrollY > this.lastScrollY && !this.header.contains(document.activeElement)) {
+                // or while the menu is open
+                if (
+                    currentScrollY > this.lastScrollY &&
+                    !this.header.contains(document.activeElement) &&
+                    !document.documentElement.classList.contains('menu-open')
+                ) {
                     this.header.classList.add("is-hidden");
                 } else if (currentScrollY < this.lastScrollY) {
                     this.header.classList.remove("is-hidden");

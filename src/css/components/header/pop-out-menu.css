@@ -10,6 +10,7 @@
     height: 100vh;
     margin: 0;
     overflow-y: auto;
+    overscroll-behavior: contain; /* Don't scroll the page when scrolling reaches the end of the menu */
     padding: var(--Menu-padding-sm, 20px);
     position: fixed;
     right: 0;

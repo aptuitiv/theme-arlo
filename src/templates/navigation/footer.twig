@@ -1,7 +1,5 @@
 {# Macro that handles building each "tree" of the navigation menu. #}
 {% macro menu_items(items) %}
-    {% apply spaceless %}
-
     {% for item in items %}
         {% if item.link.href != '#' %}
             {% set class = "FooterNav-item " ~ item.link.class %}
@@ -21,7 +19,6 @@
             </li>
         {% endif %}
     {% endfor %}
-    {% endapply %}
 {% endmacro %}
 
 {# Import the macro so that it can be used #}

@@ -3,11 +3,11 @@ const stickyHeader = {
     header: null,
 
     init() {
-        this.header = document.querySelector(".HeaderWrap");
+        this.header = document.querySelector('.HeaderWrap');
 
         if (!this.header) {
             // eslint-disable-next-line no-console
-            console.error("HeaderWrap not found!");
+            console.error('HeaderWrap not found!');
             return;
         }
 
@@ -44,11 +44,11 @@ const stickyHeader = {
     },
 
     setupScrollListener() {
-        window.addEventListener("scroll", () => {
+        window.addEventListener('scroll', () => {
             requestAnimationFrame(this.handleScroll.bind(this));
         });
 
-        window.addEventListener("resize", () => {
+        window.addEventListener('resize', () => {
             this.handleResize();
         });
     },
@@ -57,13 +57,13 @@ const stickyHeader = {
         const currentScrollY = window.scrollY;
 
         if (window.innerWidth > 800) {
-            this.header.classList.remove("is-hidden");
+            this.header.classList.remove('is-hidden');
         }
 
         // Hide header on scroll (for mobile)
         if (window.innerWidth <= 800) {
             if (currentScrollY < 50) {
-                this.header.classList.remove("is-hidden");
+                this.header.classList.remove('is-hidden');
                 this.lastScrollY = currentScrollY;
             } else {
                 // Don't hide the header while keyboard focus is inside it (WCAG 2.4.11)
@@ -73,9 +73,9 @@ const stickyHeader = {
                     !this.header.contains(document.activeElement) &&
                     !document.documentElement.classList.contains('menu-open')
                 ) {
-                    this.header.classList.add("is-hidden");
+                    this.header.classList.add('is-hidden');
                 } else if (currentScrollY < this.lastScrollY) {
-                    this.header.classList.remove("is-hidden");
+                    this.header.classList.remove('is-hidden');
                 }
                 this.lastScrollY = currentScrollY;
             }
@@ -83,18 +83,17 @@ const stickyHeader = {
 
         // 🆕 New part: Grow logo at top of page
         if (currentScrollY <= 10) {
-            this.header.classList.add("is-at-top");
+            this.header.classList.add('is-at-top');
         } else {
-            this.header.classList.remove("is-at-top");
+            this.header.classList.remove('is-at-top');
         }
     },
 
-
     handleResize() {
         if (window.innerWidth > 800) {
-            this.header.classList.remove("is-hidden");
+            this.header.classList.remove('is-hidden');
         }
-    }
+    },
 };
 
 // Then don't forget to call stickyHeader.init() somewhere after your DOM is ready:
